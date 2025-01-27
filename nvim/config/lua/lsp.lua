@@ -28,12 +28,16 @@ lspconfig.ast_grep.setup{}
 -- FZF with LSP
 require('fzf-lua').setup({
   'fzf-vim',
-  fzf_colors = true,
+  -- fzf_colors = true,
   winopts = {
     fullscreen = true,
     preview = {
       hidden = false
     }
+  },
+  defaults = {
+    git_icons = false,
+    file_icons = false
   },
   previewers = {
     builtin = {
