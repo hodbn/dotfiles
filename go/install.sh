@@ -1,3 +1,4 @@
+#!/usr/bin/env bash
 # Go packages to install
 readonly PACKAGES=(
 	golang.org/x/tools/gopls@latest
