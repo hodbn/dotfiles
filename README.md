@@ -11,12 +11,16 @@ cd ~/.dotfiles && make
 
 **Secrets**
 
-Tokens live in the macOS Keychain, not in shell startup files. `zsh/secrets.zsh`
-passes them only to the commands that need them.
+Tokens live in the macOS Keychain. [direnv](https://direnv.net) loads them only
+inside the folders that need them, from an `.envrc` such as `~/tannin/.envrc`:
 
 ```
-secret set FONTAWESOME_NPM_AUTH_TOKEN   # hidden prompt
-secret set GRAFANA_CLOUD_API_KEY
-buf registry login                      # BUF_TOKEN is read from ~/.netrc
-secret run NAME -- some-command         # one-off use
+export NAME="$(security find-generic-password -s env:NAME -w)"
+```
+
+Store the value (hidden prompt), then approve the file:
+
+```
+security add-generic-password -U -a "$USER" -s env:NAME -w
+direnv allow ~/tannin
 ```
