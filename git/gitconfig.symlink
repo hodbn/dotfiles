@@ -45,3 +45,7 @@
 	flux = log --author="flux" --oneline
 	pr = !pull-request
 	web = !gh pr view -w
+[url "git@github.com:tanninio/"]
+	insteadOf = https://github.com/tanninio/
+[url "git@github.com:mind-security/"]
+	insteadOf = https://github.com/mind-security/

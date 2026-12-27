@@ -173,3 +173,45 @@ alias gupv='git pull --rebase -v'
 alias gwch='git whatchanged -p --abbrev-commit --pretty=medium'
 alias gwip='git add -A; git rm $(git ls-files --deleted) 2> /dev/null; git commit --no-verify -m "--wip-- [skip ci]"'
 alias gpfwl='git push --force-with-lease'
+
+# Create a new worktree and branch from within current git directory.
+function gwa() {
+  if [[ -z $1 ]]; then
+    echo "Usage: gwa [branch name]"
+    return 1
+  fi
+
+  local branch="$1"
+  local base="$(basename "$PWD")"
+  local xpath="../${base}--${branch//\//-}" # feat/x -> repo--feat-x
+
+  if git show-ref --verify --quiet "refs/remotes/origin/$branch"; then
+    # Remote branch exists — track it
+    git worktree add --track -b "$branch" "$xpath" "origin/$branch" || return
+  else
+    # No remote — create new branch from current HEAD
+    git worktree add -b "$branch" "$xpath" || return
+  fi
+  cd "$xpath"
+}
+
+# Remove worktree and branch from within active worktree directory.
+function gwr() {
+  if gum confirm "Remove worktree and branch?"; then
+    local cwd worktree branch root
+
+    cwd="$(pwd)"
+    worktree="$(basename "$cwd")"
+
+    # split on first `--`
+    root="${worktree%%--*}"
+    branch="$(git branch --show-current)"
+
+    # Protect against accidentally nuking a non-worktree directory
+    if [[ $root != $worktree ]]; then
+      cd "../$root" || return
+      git worktree remove "$cwd" --force || return
+      [[ -n $branch ]] && git branch -D "$branch"
+    fi
+  fi
+}
