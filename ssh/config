@@ -10,3 +10,9 @@ Host planet.cs.biu.ac.il
 
 Host i-* mi-* account-vm-*
   ProxyCommand ~/.ssh/aws-ssm-ec2-proxy-command.sh %h %r %p
+
+Host mikrotik 192.168.88.1
+    HostName 192.168.88.1
+    User admin
+    PubkeyAcceptedAlgorithms +ssh-rsa
+    HostKeyAlgorithms +ssh-rsa
