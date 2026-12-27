@@ -1,0 +1,28 @@
+#!/bin/bash
+# Regenerate zsh completion files. Run after upgrading CLI tools.
+set -e
+dir="$HOME/.zsh/completions"
+mkdir -p "$dir"
+
+cmds=(
+    "kubectl completion zsh:_kubectl"
+    "minikube completion zsh:_minikube"
+    "flux completion zsh:_flux"
+    "temporal completion zsh:_temporal"
+)
+
+for entry in "${cmds[@]}"; do
+    cmd="${entry%%:*}"
+    file="${entry##*:}"
+    bin="${cmd%% *}"
+    if command -v "$bin" &>/dev/null; then
+        echo "Generating $file..."
+        $cmd > "$dir/$file.tmp"
+        mv "$dir/$file.tmp" "$dir/$file"
+    fi
+done
+
+# drop the compinit cache so new completions are found
+rm -f "$HOME/.zcompdump"
+
+echo "Done. Open a new shell to pick up changes."

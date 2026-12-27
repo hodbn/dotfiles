@@ -1,1 +1,3 @@
-source "$BREW_PATH/Caskroom/google-cloud-sdk/latest/google-cloud-sdk/completion.zsh.inc"
+if [[ -f "$BREW_PATH/share/google-cloud-sdk/completion.zsh.inc" ]]; then
+	source "$BREW_PATH/share/google-cloud-sdk/completion.zsh.inc"
+fi

@@ -11,6 +11,7 @@ fi
 
 # PATH
 export PATH="$BREW_PATH/bin:$BREW_PATH/sbin:/usr/local/bin:/usr/local/sbin:/usr/bin:/bin:/usr/sbin:/sbin"
+export PATH="$HOME/.local/bin:$PATH"
 
 # Special dirs
 zstyle ':completion:*' special-dirs true
@@ -74,7 +75,15 @@ done
 
 # initialize autocomplete here, otherwise functions won't be loaded
 autoload -U compinit
-compinit
+# full check at most once a day, otherwise trust the cached dump
+zcompdump_stale=(~/.zcompdump(N.mh+24))
+if (( $#zcompdump_stale )); then
+    compinit
+    touch ~/.zcompdump
+else
+    compinit -C
+fi
+unset zcompdump_stale
 
 # load every completion after autocomplete loads
 for file in ${(M)config_files:#*/completion.zsh}
@@ -85,4 +94,5 @@ done
 unset config_files
 export PATH="/opt/homebrew/opt/mysql-client/bin:$PATH"
 
-[ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
+alias gam="$HOME/bin/gam7/gam"
+TWILIO_AC_ZSH_SETUP_PATH=$HOME/.twilio-cli/autocomplete/zsh_setup && test -f $TWILIO_AC_ZSH_SETUP_PATH && source $TWILIO_AC_ZSH_SETUP_PATH; # twilio autocomplete setup

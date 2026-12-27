@@ -1,6 +1,2 @@
-if which gh > /dev/null 2>&1
-then
-	source <(gh completion -s zsh)
-fi
-
+# gh completion already handled in gh/completion.zsh
 compdef g=git

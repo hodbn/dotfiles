@@ -1,1 +1,1 @@
-source <(temporal completion zsh)
+# Completion loaded via fpath (~/.zsh/completions/_temporal)

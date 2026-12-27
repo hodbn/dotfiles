@@ -1,5 +1,3 @@
-if which gh > /dev/null 2>&1
-then
-	# gh completion -s zsh
+if [[ -f "$BREW_PATH/share/zsh/site-functions/_gh" ]]; then
 	source "$BREW_PATH/share/zsh/site-functions/_gh" && compdef _gh gh
 fi
