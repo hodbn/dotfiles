@@ -1,0 +1,23 @@
+rename-window -t 0 'k'
+send-keys -t 'k' 'k9s' C-m
+
+new-window -t 1 -n 'fv'
+send-keys -t 'fv' 'z app' C-m 'vi .' C-m
+new-window -t 2 -n 'fs'
+send-keys -t 'fs' 'z app' C-m 'clear' C-m
+
+new-window -t 3 -n 'bv'
+send-keys -t 'bv' 'z backend' C-m 'vi .' C-m
+new-window -t 4 -n 'bs'
+send-keys -t 'bs' 'z backend' C-m 'clear' C-m
+
+new-window -t 5 -n 'pv'
+send-keys -t 'pv' 'z pipeline' C-m 'vi .' C-m
+new-window -t 6 -n 'ps'
+send-keys -t 'ps' 'z pipeline' C-m 'clear' C-m
+
+new-window -t 7 -n 'iac'
+send-keys -t 'iac' 'z iac' C-m 'clear' C-m
+
+new-window -t 8 -n 'cd'
+send-keys -t 'cd' 'z gitops' C-m 'clear' C-m

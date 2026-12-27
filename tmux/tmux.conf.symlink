@@ -7,7 +7,9 @@ set -g prefix C-a				# change prefix to CTRL-a
 set -g mouse on 				# enable mouse
 set -s escape-time 10 				# speed up
 set -g history-limit 100000 			# large history
-set -g visual-bell on				# enable visual bell
+set -g visual-bell off				# pass bell through to terminal for notifications
+set -g bell-action any				# respond to bells from any window
+setw -g monitor-bell on				# monitor bells in all windows
 set -g allow-rename off				# disable window renaming
 set -g renumber-windows on 			# auto renumber when tab is deleted
 # set -g base-index 1 				# start window index at 1
@@ -15,6 +17,8 @@ set -g focus-events on
 setw -g pane-base-index 1 			# pane index at 1
 setw -g monitor-activity on			# monitor window activity
 
+## startup
+bind S source-file ~/.config/tmux/session
 
 ## key bindings
 unbind C-b					# unbind CTRL-b
